@@ -1,0 +1,614 @@
+{
+  "info": {
+    "_postman_id": "7f11ea2a-7b5d-4bd0-82ad-843a5015433e",
+    "name": "Megaplan DZ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12871982"
+  },
+  "item": [
+    {
+      "name": "Authorization",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "//Variables",
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"token1\", jsonData.access_token);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "yura.torbunov+12142026_1@gmail.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "Qwerty12345!",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/auth/access_token",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "auth",
+            "access_token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"task_id\", jsonData.data.id);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Task name matches\", function () {",
+              "    pm.expect(jsonData.data.name).to.eql(pm.collectionVariables.get(\"task_name\"));",
+              "});",
+              "",
+              "pm.test(\"Responsible is Employee 2\", function () {",
+              "    pm.expect(String(jsonData.data.responsible.id)).to.eql(\"1000005\");",
+              "});",
+              "",
+              "pm.test(\"Task status is assigned\", function () {",
+              "    pm.expect(jsonData.data.status).to.eql(\"assigned\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token1}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"contentType\": \"Task\",\r\n    \"name\": \"{{task_name}}\",\r\n    \"deadline\": null,\r\n    \"parent\": null,\r\n    \"isUrgent\": false,\r\n    \"isTemplate\": false,\r\n    \"owner\": {\r\n        \"id\": \"1000004\",\r\n        \"contentType\": \"Employee\"\r\n    },\r\n    \"responsible\": {\r\n        \"id\": \"1000005\",\r\n        \"contentType\": \"Employee\"\r\n    },\r\n    \"contractor\": null,\r\n    \"attaches\": [],\r\n    \"Category130CustomFieldPrioritet\": \"П3 Низкий\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "task description",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Task description matches\", function () {",
+              "    pm.expect(jsonData.data.statement).to.eql(pm.collectionVariables.get(\"task_description\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token1}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"{{task_id}}\",\r\n    \"contentType\": \"Task\",\r\n    \"attaches\": [],\r\n    \"statement\": \"{{task_description}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/{{task_id}}",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "{{task_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Authorization 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "//Variables",
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"token2\", jsonData.access_token);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "yura.torbunov+12142026_2@gmail.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "Qwerty12345!",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/auth/access_token",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "auth",
+            "access_token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "doAction",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Task status is accepted\", function () {",
+              "    pm.expect(jsonData.data.status).to.eql(\"accepted\");",
+              "    });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token2}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"action\": \"act_accept_task\",\r\n    \"checkTodos\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/{{task_id}}/doAction",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "{{task_id}}",
+            "doAction"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "done task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Task status is completed\", function () {",
+              "    pm.expect(jsonData.data.status).to.eql(\"done\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token2}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"action\": \"act_done\",\r\n    \"checkTodos\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/{{task_id}}/doAction",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "{{task_id}}",
+            "doAction"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "comments",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Comment text matches\", function () {",
+              "    pm.expect(jsonData.data.content).to.include(\"Сделано 21.12.2026\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token2}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"contentType\": \"CommentCreateActionRequest\",\r\n    \"comment\": {\r\n        \"contentType\": \"Comment\",\r\n        \"content\": \"<p>Сделано 21.12.2026</p>\",\r\n        \"attaches\": [],\r\n        \"workTime\": null,\r\n        \"workDate\": {\r\n            \"contentType\": \"DateTime\",\r\n            \"value\": \"2026-12-21T01:56:59.232Z\"\r\n        },\r\n        \"completed\": 0,\r\n        \"owner\": {\r\n            \"id\": \"1000005\",\r\n            \"contentType\": \"Employee\"\r\n        },\r\n        \"timeCreated\": {\r\n            \"contentType\": \"DateTime\",\r\n            \"value\": \"2026-12-21T02:09:38.748Z\"\r\n        }\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/{{task_id}}/comments",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "{{task_id}}",
+            "comments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Authorization Again 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "//Variables",
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"token1\", jsonData.access_token);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "yura.torbunov+12142026_1@gmail.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "Qwerty12345!",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/auth/access_token",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "auth",
+            "access_token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "accept task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Task status is done\", function () {",
+              "    pm.expect(jsonData.data.status).to.eql(\"completed\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token1}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"action\": \"act_accept_work\",\r\n    \"checkTodos\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/{{task_id}}/doAction",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "{{task_id}}",
+            "doAction"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body is not empty\", function () {",
+              "    pm.expect(pm.response.text()).to.not.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token1}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"entities\": [\r\n        {\r\n            \"id\": \"{{task_id}}\",\r\n            \"contentType\": \"Task\"\r\n        }\r\n    ],\r\n    \"origin\": {\r\n        \"id\": \"38\",\r\n        \"contentType\": \"TaskFilter\"\r\n    },\r\n    \"withNotifications\": false,\r\n    \"contentType\": \"MassActionDelete\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/massActionDelete",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "massActionDelete"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token1",
+      "value": ""
+    },
+    {
+      "key": "token2",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    },
+    {
+      "key": "task_name",
+      "value": ""
+    },
+    {
+      "key": "task_description",
+      "value": ""
+    }
+  ]
+}
